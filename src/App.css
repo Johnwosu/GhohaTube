@@ -115,3 +115,92 @@
     gap: 16px;
   }
 }
+
+/* ==============================
+   CINEMATIC HERO SECTION
+================================= */
+
+.movie-hero {
+  background: linear-gradient(
+    120deg,
+    #0b1120,
+    #1e293b,
+    #451a24
+  );
+  color: #ffffff;
+  padding: 65px 0;
+}
+
+.hero-label {
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.movie-hero .lead {
+  color: #cbd5e1;
+  max-width: 650px;
+}
+
+.movie-hero .btn {
+  margin-top: 15px;
+  padding: 12px 25px;
+  font-weight: 600;
+}
+
+/* ==============================
+   MOVIE CARDS
+================================= */
+
+.movie-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.movie-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background-color: #1e293b;
+}
+
+.movie-card-content {
+  padding: 18px;
+}
+
+.movie-details-link {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 576px) {
+  .movie-hero {
+    padding: 25px 0;
+  }
+
+  .movie-card-content {
+    padding: 12px;
+  }
+}
