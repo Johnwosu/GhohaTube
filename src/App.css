@@ -1948,3 +1948,719 @@
   }
 
 }
+
+/* ==============================
+   GHOHATUBE PLATFORM LAYOUT
+================================= */
+
+.platform-container {
+  width: 92%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.platform-home {
+  min-height: 100vh;
+}
+
+/* ==============================
+   ADVANCED PLATFORM HEADER
+================================= */
+
+.platform-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.platform-header .brand {
+  flex-shrink: 0;
+}
+
+.platform-navigation {
+  gap: 22px;
+}
+
+.platform-navigation a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ==============================
+   GLOBAL MOVIE SEARCH
+================================= */
+
+.global-search {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 220px;
+  max-width: 480px;
+
+  padding: 5px;
+
+  background: rgba(19, 28, 48, 0.85);
+  border: 1px solid var(--ghoha-border);
+  border-radius: 30px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.global-search:focus-within {
+  border-color: var(--ghoha-cyan);
+
+  box-shadow:
+    0 0 20px rgba(32, 227, 207, 0.12);
+}
+
+.global-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px 16px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--ghoha-white);
+  font-size: 14px;
+}
+
+.global-search input:focus {
+  outline: none;
+}
+
+.global-search input::placeholder {
+  color: var(--ghoha-muted);
+}
+
+.global-search button {
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 25px;
+
+  background: linear-gradient(
+    135deg,
+    var(--ghoha-cyan),
+    #5ed5ff
+  );
+
+  color: var(--ghoha-midnight);
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==============================
+   CINEMATIC SPOTLIGHT
+================================= */
+
+.spotlight-section {
+  padding-top: 24px;
+}
+
+.cinema-spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--ghoha-navy);
+
+  border: 1px solid var(--ghoha-border);
+  border-radius: 26px;
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ==============================
+   ANIMATED MOVIE BACKGROUND
+================================= */
+
+.spotlight-backdrop {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  opacity: 0.45;
+
+  filter: blur(22px);
+  transform: scale(1.1);
+
+  z-index: -2;
+  pointer-events: none;
+
+  animation: spotlightZoom 8s ease-out both;
+}
+
+@keyframes spotlightZoom {
+
+  from {
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1.22);
+  }
+
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(155, 109, 255, 0.15),
+      transparent 65%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 24, 0.98),
+      rgba(8, 12, 24, 0.78) 55%,
+      rgba(8, 12, 24, 0.30)
+    );
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==============================
+   SPOTLIGHT CONTENT LAYOUT
+================================= */
+
+.spotlight-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(180px, 260px);
+
+  align-items: center;
+
+  min-height: 410px;
+
+  gap: 50px;
+  padding: 35px 60px;
+
+  animation: featureReveal 0.65s ease both;
+}
+
+.spotlight-information {
+  max-width: 750px;
+  min-width: 0;
+}
+
+.spotlight-label {
+  margin-bottom: 12px;
+
+  color: var(--ghoha-cyan);
+
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.spotlight-information h1 {
+  margin-bottom: 16px;
+
+  color: var(--ghoha-white);
+
+  font-size: clamp(38px, 5vw, 70px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.1;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   FEATURED MOVIE METADATA
+================================= */
+
+.spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 15px;
+}
+
+.spotlight-meta span {
+  padding: 6px 12px;
+
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ghoha-muted);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+
+  font-size: 13px;
+}
+
+.spotlight-synopsis {
+  display: -webkit-box;
+
+  max-width: 650px;
+
+  margin-top: 18px;
+  margin-bottom: 24px;
+
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  color: var(--ghoha-muted);
+}
+
+/* ==============================
+   SPOTLIGHT MOVIE POSTER
+================================= */
+
+.spotlight-poster-link {
+  display: block;
+
+  border: 1px solid rgba(32, 227, 207, 0.35);
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 0 35px rgba(155, 109, 255, 0.16),
+    0 20px 45px rgba(0, 0, 0, 0.45);
+
+  transition: transform 0.35s ease;
+}
+
+.spotlight-poster-link:hover {
+  transform: translateY(-6px);
+}
+
+.spotlight-poster {
+  display: block;
+  width: 100%;
+
+  aspect-ratio: 2 / 3;
+
+  object-fit: cover;
+}
+
+/* ==============================
+   CAROUSEL CONTROLS
+================================= */
+
+.spotlight-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 20px;
+  padding: 5px 20px 22px;
+}
+
+.spotlight-controls .slideshow-controls {
+  margin-top: 0;
+}
+
+.spotlight-arrow {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: rgba(19, 28, 48, 0.9);
+  color: var(--ghoha-white);
+
+  border: 1px solid var(--ghoha-border);
+  border-radius: 50%;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.spotlight-arrow:hover {
+  color: var(--ghoha-midnight);
+  background: var(--ghoha-cyan);
+}
+
+.spotlight-empty {
+  padding: 40px;
+
+  background: var(--ghoha-surface);
+  border: 1px solid var(--ghoha-border);
+  border-radius: 24px;
+}
+
+/* ==============================
+   MOVIE DISCOVERY SECTIONS
+================================= */
+
+.discovery-section {
+  padding-top: 38px;
+  padding-bottom: 15px;
+
+  scroll-margin-top: 130px;
+}
+
+.discovery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.discovery-heading h2 {
+  margin: 0;
+
+  color: var(--ghoha-white);
+
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.section-link {
+  color: var(--ghoha-cyan);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  color: var(--ghoha-white);
+}
+
+/* ==============================
+   CONTENT-RICH MOVIE GRID
+================================= */
+
+.discovery-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.discovery-card {
+  border-radius: 15px;
+}
+
+.discovery-card .movie-card-content {
+  padding: 15px;
+}
+
+.discovery-card .movie-card-content h3 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.discovery-card .movie-runtime {
+  font-size: 12px;
+}
+
+.discovery-card .rating-stars {
+  font-size: 16px;
+}
+
+.discovery-card .rating-number {
+  font-size: 12px;
+}
+
+.discovery-card .movie-details-link {
+  font-size: 12px;
+}
+
+/* ==============================
+   GENRE DISCOVERY CARDS
+================================= */
+
+.genre-discovery-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(180px, 1fr));
+
+  gap: 16px;
+}
+
+.genre-discovery-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-height: 125px;
+
+  padding: 22px;
+
+  color: var(--ghoha-white);
+
+  border: 1px solid var(--ghoha-border);
+  border-radius: 16px;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Distinct gradient colors for genre cards. */
+
+.genre-tone-0 {
+  background: linear-gradient(
+    135deg,
+    #123d42,
+    #102133
+  );
+}
+
+.genre-tone-1 {
+  background: linear-gradient(
+    135deg,
+    #352050,
+    #151c35
+  );
+}
+
+.genre-tone-2 {
+  background: linear-gradient(
+    135deg,
+    #483821,
+    #1a2438
+  );
+}
+
+.genre-tone-3 {
+  background: linear-gradient(
+    135deg,
+    #1e3862,
+    #132033
+  );
+}
+
+.genre-discovery-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--ghoha-cyan);
+
+  box-shadow:
+    0 0 25px rgba(32, 227, 207, 0.12);
+}
+
+.genre-card-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.genre-card-count {
+  margin-top: 8px;
+
+  color: var(--ghoha-muted);
+  font-size: 13px;
+}
+
+.genre-card-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+
+  color: var(--ghoha-cyan);
+  font-size: 24px;
+}
+
+/* ==============================
+   LARGE TABLET AND LAPTOP
+================================= */
+
+@media (max-width: 1199px) {
+
+  .platform-header {
+    justify-content: space-between;
+  }
+
+  .platform-navigation {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .discovery-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .spotlight-layout {
+    gap: 30px;
+    padding: 30px;
+  }
+
+}
+
+/* ==============================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 767px) {
+
+  .platform-container {
+    width: 94%;
+  }
+
+  .global-search {
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .platform-navigation {
+    gap: 15px;
+  }
+
+  .platform-navigation a {
+    font-size: 12px;
+  }
+
+  .spotlight-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+
+    gap: 25px;
+    padding: 25px;
+  }
+
+  .spotlight-poster-link {
+    width: 190px;
+    margin: auto;
+
+    grid-row: 1;
+  }
+
+  .spotlight-meta,
+  .spotlight-information .star-rating {
+    justify-content: center;
+  }
+
+  .spotlight-synopsis {
+    font-size: 14px;
+  }
+
+  .discovery-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .discovery-section {
+    scroll-margin-top: 210px;
+  }
+
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 576px) {
+
+  .platform-header {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .platform-navigation {
+    gap: 12px;
+  }
+
+  .discovery-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .genre-discovery-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .genre-discovery-card {
+    padding: 15px;
+    min-height: 110px;
+  }
+
+  .genre-card-title {
+    font-size: 17px;
+  }
+
+  .spotlight-information h1 {
+    font-size: 36px;
+  }
+
+  .spotlight-layout {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .spotlight-controls {
+    gap: 10px;
+  }
+
+  .spotlight-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .discovery-heading {
+    align-items: flex-start;
+  }
+
+  .discovery-heading h2 {
+    font-size: 23px;
+  }
+
+  .section-link {
+    font-size: 12px;
+  }
+
+  .discovery-card .movie-card-content {
+    padding: 11px;
+  }
+
+  .discovery-card .movie-card-content h3 {
+    font-size: 15px;
+  }
+
+}
