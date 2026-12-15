@@ -13,6 +13,13 @@ function Home() {
   const [search, setSearch] = useState('')
   const [sortBy, setSortBy] = useState('latest')
 
+  // Control the featured movie slideshow.
+  const [featuredIndex, setFeaturedIndex] = useState(0)
+
+  const [isPaused, setIsPaused] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+
   const location = useLocation()
 
   // Retrieve movie information from the API.
@@ -31,13 +38,35 @@ function Home() {
     }
   }, [location])
 
-  // Use the first movie as the featured movie.
-  const featuredMovie = movies[0]
+  // Select up to five movies for the featured slideshow.
+  const featuredMovies = movies.slice(0, 5)
+  const featuredCount = featuredMovies.length
+
+  const featuredMovie =
+    featuredMovies[featuredIndex % featuredCount]
+
+  // Automatically change the featured movie every six seconds.
+  useEffect(() => {
+
+    if (isPaused || featuredCount <= 1) {
+      return
+    }
+
+    const timer = window.setInterval(() => {
+      setFeaturedIndex(previous =>
+        (previous + 1) % featuredCount
+      )
+    }, 6000)
+
+    // Stop the timer when the component is removed.
+    return () => window.clearInterval(timer)
+
+  }, [featuredCount, isPaused])
 
   // Filter movies by title.
   const filteredMovies = movies.filter(movie =>
     movie.title.toLowerCase()
-      .includes(search.toLowerCase())
+      .includes(search.trim().toLowerCase())
   )
 
   // Sort the filtered movie collection.
@@ -57,92 +86,173 @@ function Home() {
   })
 
   return (
-    <>
-      {/* CINEMATIC HERO */}
+    <div className="ghoha-home">
+
+      {/* ANIMATED CINEMATIC HERO */}
       <section className="movie-hero">
 
-        <div className="container">
+        {/* Decorative animated background lights. */}
+        <div className="aurora-light aurora-one" />
+        <div className="aurora-light aurora-two" />
+        <div className="aurora-light aurora-three" />
+
+        <div className="container hero-container">
+
           <div className="row align-items-center g-5">
 
-            <div className="col-md-8">
+            <div className="col-lg-7 hero-intro">
 
-              <p className="hero-label">
-                EXPLORE THE WORLD OF CINEMA
-              </p>
-
-              <h1 className="display-4 fw-bold">
-                Great movies.
-                <br />
-                Real opinions.
+              <h1 className="hero-title">
+                Discover cinema
+                <span> differently.</span>
               </h1>
 
-              <p className="lead">
-                Discover your next favourite movie
-                and explore authentic critic reviews.
+              <p className="hero-description">
+                Explore extraordinary stories,
+                discover your next favourite movie
+                and experience cinema through
+                authentic critic reviews.
               </p>
 
-              <a
-                href="#movies"
-                className="btn btn-danger btn-lg"
-              >
-                Explore Movies
-              </a>
+              <div className="hero-actions">
+
+                <a
+                  href="#movies"
+                  className="aurora-button"
+                >
+                  Explore Movies →
+                </a>
+
+                <button
+                  type="button"
+                  className="outline-button"
+                  onClick={() => {
+
+                    setSortBy('rating')
+
+                    document
+                      .getElementById('movies')
+                      ?.scrollIntoView({
+                        behavior: 'smooth'
+                      })
+                  }}
+                >
+                  Top Rated
+                </button>
+
+              </div>
 
             </div>
 
-            {/* FEATURED MOVIE */}
+            {/* FEATURED MOVIE SLIDESHOW */}
             {featuredMovie && (
-              <div className="col-md-4">
+              <div className="col-lg-5">
 
-                <Link
-                  to={`/movies/${featuredMovie.id}`}
-                  className="featured-movie"
-                >
+                <div className="featured-showcase">
 
-                  <img
-                    src={featuredMovie.imageUrl}
-                    alt={`${featuredMovie.title} poster`}
-                    className="featured-poster"
-                  />
+                  <Link
+                    key={featuredMovie.id}
+                    to={`/movies/${featuredMovie.id}`}
+                    className="featured-movie"
+                  >
 
-                  <div className="featured-caption">
-
-                    <small>FEATURED MOVIE</small>
-
-                    <h4>{featuredMovie.title}</h4>
-
-                    <StarRating
-                      rating={
-                        featuredMovie.averageCriticScore
-                      }
+                    <img
+                      src={featuredMovie.imageUrl}
+                      alt={`${featuredMovie.title} poster`}
+                      className="featured-poster"
                     />
 
-                  </div>
+                    <div className="featured-caption">
 
-                </Link>
+                      <small>IN THE SPOTLIGHT</small>
+
+                      <h2>{featuredMovie.title}</h2>
+
+                      <StarRating
+                        rating={
+                          featuredMovie.averageCriticScore
+                        }
+                      />
+
+                    </div>
+
+                  </Link>
+
+                  {/* Slideshow navigation buttons. */}
+                  {featuredCount > 1 && (
+
+                    <div className="slideshow-controls">
+
+                      {featuredMovies.map((movie, index) => (
+
+                        <button
+                          key={movie.id}
+                          type="button"
+                          className={
+                            index === featuredIndex % featuredCount
+                              ? 'slide-dot active'
+                              : 'slide-dot'
+                          }
+                          aria-label={`Show ${movie.title}`}
+                          aria-pressed={
+                            index === featuredIndex % featuredCount
+                          }
+                          onClick={() => {
+                            setFeaturedIndex(index)
+                            setIsPaused(true)
+                          }}
+                        />
+
+                      ))}
+
+                      <button
+                        type="button"
+                        className="slideshow-pause"
+                        onClick={() =>
+                          setIsPaused(previous => !previous)
+                        }
+                      >
+                        {isPaused ? 'Play' : 'Pause'}
+                      </button>
+
+                    </div>
+
+                  )}
+
+                </div>
 
               </div>
             )}
 
           </div>
+
         </div>
 
       </section>
 
       {/* MOVIE COLLECTION */}
-      <section id="movies" className="container py-5">
+      <section
+        id="movies"
+        className="container movie-collection py-5"
+      >
 
-        <p className="section-eyebrow">
-          THE MOVIE COLLECTION
-        </p>
+        <div className="collection-heading">
 
-        <h2 className="fw-bold display-6">
-          Discover Movies
-        </h2>
+          <div>
+            <h2>Discover Movies</h2>
 
-        <p className="text-muted">
-          Find your next favourite movie.
-        </p>
+            <p>
+              Find your next favourite story.
+            </p>
+          </div>
+
+          {!loading && !error && (
+            <span className="collection-count">
+              {movies.length} Movies
+            </span>
+          )}
+
+        </div>
 
         {/* SEARCH AND SORT */}
         <div className="movie-toolbar mb-4">
@@ -166,6 +276,7 @@ function Home() {
               setSortBy(event.target.value)
             }
           >
+
             <option value="latest">
               Latest releases
             </option>
@@ -177,35 +288,91 @@ function Home() {
             <option value="rating">
               Highest critic score
             </option>
+
           </select>
 
         </div>
 
-        <p className="text-muted">
-          Showing {sortedMovies.length} of {movies.length} movies
-        </p>
+        {!loading && !error && (
 
-        {loading && <p>Loading movies...</p>}
+          <p className="collection-results">
+            Showing {sortedMovies.length} of {movies.length} movies
+          </p>
 
+        )}
+
+        {/* ANIMATED LOADING PLACEHOLDERS */}
+        {loading && (
+
+          <div
+            className="movie-grid"
+            role="status"
+            aria-label="Loading movies"
+          >
+
+            {Array.from({ length: 4 }, (_, index) => (
+
+              <div
+                key={index}
+                className="movie-skeleton"
+                aria-hidden="true"
+              />
+
+            ))}
+
+          </div>
+
+        )}
+
+        {/* API ERROR MESSAGE */}
         {error && (
+
           <div className="alert alert-danger">
             {error}
           </div>
+
         )}
 
+        {/* EMPTY SEARCH RESULTS */}
         {!loading && !error &&
           sortedMovies.length === 0 && (
-            <p>No movies found.</p>
+
+            <div className="empty-state">
+
+              <h3>No movies found</h3>
+
+              <p>
+                {search
+                  ? 'Try searching for another movie title.'
+                  : 'No movies have been added yet.'}
+              </p>
+
+              {search && (
+                <button
+                  type="button"
+                  className="outline-button"
+                  onClick={() => setSearch('')}
+                >
+                  Clear Search
+                </button>
+              )}
+
+            </div>
+
         )}
 
-        <div className="row g-4">
+        {/* DISPLAY MOVIES USING A LOOP */}
+        <div className="movie-grid">
 
-          {/* DISPLAY MOVIES USING A LOOP */}
-          {sortedMovies.map(movie => (
+          {sortedMovies.map((movie, index) => (
 
             <div
-              className="col-6 col-md-4 col-lg-3"
+              className="movie-grid-item"
               key={movie.id}
+              style={{
+                animationDelay:
+                  `${Math.min(index, 7) * 75}ms`
+              }}
             >
 
               <Link
@@ -215,24 +382,30 @@ function Home() {
 
                 <article className="movie-card">
 
-                  <img
-                    src={movie.imageUrl}
-                    alt={`${movie.title} poster`}
-                    className="movie-poster"
-                    loading="lazy"
-                  />
+                  {/* MOVIE POSTER */}
+                  <div className="movie-poster-wrapper">
 
-                  <div className="movie-card-content">
+                    <img
+                      src={movie.imageUrl}
+                      alt={`${movie.title} poster`}
+                      className="movie-poster"
+                      loading="lazy"
+                    />
 
-                    <h5 className="fw-bold">
-                      {movie.title}
-                    </h5>
-
-                    <p className="text-muted small mb-2">
+                    <span className="poster-year">
 
                       {movie.theaterReleaseDate.slice(0, 4)}
 
-                      {' · '}
+                    </span>
+
+                  </div>
+
+                  {/* MOVIE INFORMATION */}
+                  <div className="movie-card-content">
+
+                    <h3>{movie.title}</h3>
+
+                    <p className="movie-runtime">
 
                       {Math.floor(movie.runtimeMinutes / 60)}h{' '}
                       {movie.runtimeMinutes % 60}m
@@ -243,10 +416,10 @@ function Home() {
                       rating={movie.averageCriticScore}
                     />
 
-                    <hr />
+                    <div className="movie-card-divider" />
 
                     <span className="movie-details-link">
-                      View Movie Details →
+                      Explore Movie →
                     </span>
 
                   </div>
@@ -262,7 +435,8 @@ function Home() {
         </div>
 
       </section>
-    </>
+
+    </div>
   )
 }
 

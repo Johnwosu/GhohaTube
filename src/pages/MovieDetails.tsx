@@ -15,12 +15,17 @@ function MovieDetails() {
     error?: string
   } | null>(null)
 
+  // Control the order of published critic reviews.
+  const [sortReviews, setSortReviews] = useState('latest')
+
   // Retrieve the selected movie from the API.
   useEffect(() => {
 
     if (!id) return
 
     let active = true
+
+    window.scrollTo(0, 0)
 
     getMovieById(id)
       .then(data => {
@@ -48,30 +53,66 @@ function MovieDetails() {
     ? result?.error
     : undefined
 
+  // Display an error when the movie cannot be retrieved.
   if (!id || error) {
+
     return (
+
       <div className="container py-5">
 
-        <div className="alert alert-danger">
-          {error || 'Movie not found.'}
+        <div className="details-error" role="alert">
+
+          <h2>Unable to load movie</h2>
+
+          <p>{error || 'Movie not found.'}</p>
+
+          <Link
+            to="/#movies"
+            className="aurora-button"
+          >
+            Back to Movies
+          </Link>
+
         </div>
 
-        <Link to="/" className="btn btn-dark">
-          Back to Movies
-        </Link>
-
       </div>
+
     )
   }
 
+  // Display animated placeholders while retrieving data.
   if (!movie) {
+
     return (
-      <div className="container py-5">
-        <p>Loading movie details...</p>
+
+      <div
+        className="container py-5"
+        role="status"
+        aria-label="Loading movie details"
+      >
+
+        <div className="row g-4" aria-hidden="true">
+
+          <div className="col-md-4">
+
+            <div className="details-poster-skeleton movie-skeleton" />
+
+          </div>
+
+          <div className="col-md-8">
+
+            <div className="details-content-skeleton movie-skeleton" />
+
+          </div>
+
+        </div>
+
       </div>
+
     )
   }
 
+  // The API returns only published reviews.
   const reviews = movie.reviews ?? []
 
   // Calculate the average of all published reviews.
@@ -82,42 +123,98 @@ function MovieDetails() {
       ) / reviews.length
     : null
 
+  // Calculate how many critics awarded each rating.
+  const ratingDistribution = [5, 4, 3, 2, 1, 0].map(rating => {
+
+    const count = reviews.filter(
+      review => review.rating === rating
+    ).length
+
+    return {
+      rating,
+      count,
+      percentage: reviews.length > 0
+        ? (count / reviews.length) * 100
+        : 0
+    }
+
+  })
+
+  // Sort reviews without changing the original API data.
+  const sortedReviews = [...reviews].sort((a, b) => {
+
+    if (sortReviews === 'highest') {
+      return b.rating - a.rating
+    }
+
+    if (sortReviews === 'lowest') {
+      return a.rating - b.rating
+    }
+
+    return new Date(b.createdDate).getTime() -
+           new Date(a.createdDate).getTime()
+
+  })
+
   return (
-    <>
 
-      {/* MOVIE DETAILS HERO */}
-      <section className="details-hero">
+    <div className="ghoha-details">
 
-        <div className="container py-5">
+      {/* CINEMATIC MOVIE DETAILS HERO */}
+      <section className="details-hero premium-details-hero">
 
-          <Link to="/" className="back-link">
+        {/* Decorative movie poster background. */}
+        {movie.imageUrl && (
+
+          <img
+            src={movie.imageUrl}
+            alt=""
+            aria-hidden="true"
+            className="details-backdrop"
+          />
+
+        )}
+
+        <div
+          className="details-backdrop-overlay"
+          aria-hidden="true"
+        />
+
+        <div className="container py-5 details-container">
+
+          {/* BACK TO MOVIE COLLECTION */}
+          <Link
+            to="/#movies"
+            className="back-link"
+          >
             ← Back to Movies
           </Link>
 
           <div className="row align-items-center g-5 mt-3">
 
-            {/* LARGE MOVIE POSTER */}
-            <div className="col-md-4 col-lg-3">
+            {/* LARGE CINEMATIC MOVIE POSTER */}
+            <div className="col-md-5 col-lg-4">
 
-              <img
-                src={movie.imageUrl}
-                alt={`${movie.title} poster`}
-                className="details-poster"
-              />
+              <div className="details-poster-frame">
+
+                <img
+                  src={movie.imageUrl}
+                  alt={`${movie.title} poster`}
+                  className="details-poster"
+                />
+
+              </div>
 
             </div>
 
             {/* MOVIE INFORMATION */}
-            <div className="col-md-8 col-lg-9">
+            <div className="col-md-7 col-lg-8 details-information">
 
-              <p className="hero-label">
-                MOVIE DETAILS
-              </p>
-
-              <h1 className="display-3 fw-bold">
+              <h1 className="details-movie-title">
                 {movie.title}
               </h1>
 
+              {/* RELEASE YEAR AND RUNTIME */}
               <div className="movie-meta">
 
                 <span>
@@ -131,25 +228,63 @@ function MovieDetails() {
 
               </div>
 
-              <div className="score-panel">
+              {/* GHOHATUBE CRITIC SCORE */}
+              <div className="premium-score-panel">
 
-                <small>AVERAGE CRITIC SCORE</small>
+                <p className="score-heading">
+                  GhohaTube Critic Score
+                </p>
 
-                <StarRating rating={averageScore} />
+                {averageScore !== null ? (
 
-                <p className="mb-0 mt-2">
-                  {reviews.length} published reviews
+                  <>
+
+                    <div className="large-score">
+
+                      {averageScore.toFixed(1)}
+
+                      <span> / 5</span>
+
+                    </div>
+
+                    <StarRating rating={averageScore} />
+
+                  </>
+
+                ) : (
+
+                  <p className="unrated-score">
+                    Not Yet Rated
+                  </p>
+
+                )}
+
+                <p className="score-review-count">
+
+                  {reviews.length}{' '}
+
+                  {reviews.length === 1
+                    ? 'published review'
+                    : 'published reviews'}
+
                 </p>
 
               </div>
 
-              <h4 className="mt-4">Synopsis</h4>
+              {/* MOVIE SYNOPSIS */}
+              <div className="details-synopsis-section">
 
-              <p className="movie-synopsis">
-                {movie.synopsis}
-              </p>
+                <h2>Synopsis</h2>
 
-              <p>
+                <p className="movie-synopsis">
+                  {movie.synopsis}
+                </p>
+
+              </div>
+
+              {/* RELEASE DATE */}
+              <p className="details-release-date">
+
                 <strong>Release date:</strong>{' '}
 
                 {new Date(
@@ -157,9 +292,19 @@ function MovieDetails() {
                 ).toLocaleDateString('en-CA', {
                   year: 'numeric',
                   month: 'long',
-                  day: 'numeric'
+                  day: 'numeric',
+                  timeZone: 'UTC'
                 })}
+
               </p>
+
+              {/* SCROLL TO CRITIC REVIEWS */}
+              <a
+                href="#critic-reviews"
+                className="aurora-button"
+              >
+                Read Critic Reviews ↓
+              </a>
 
             </div>
 
@@ -169,78 +314,256 @@ function MovieDetails() {
 
       </section>
 
-      {/* CRITIC REVIEWS */}
-      <section className="container py-5">
+      {/* CRITIC RATING BREAKDOWN */}
+      {reviews.length > 0 && (
 
-        <p className="section-eyebrow">
-          WHAT THE CRITICS SAY
-        </p>
+        <section className="container pt-5">
 
-        <h2 className="fw-bold mb-4">
-          Critic Reviews ({reviews.length})
-        </h2>
+          <div className="rating-breakdown-panel">
 
-        {reviews.length === 0 && (
-          <div className="review-card">
-            No published reviews yet.
+            <div className="row align-items-center g-4">
+
+              <div className="col-lg-4">
+
+                <h2>Rating Breakdown</h2>
+
+                <div className="breakdown-average">
+
+                  {averageScore?.toFixed(1)}
+
+                  <span> / 5</span>
+
+                </div>
+
+                <p>
+                  Based on {reviews.length}{' '}
+                  {reviews.length === 1
+                    ? 'published critic review'
+                    : 'published critic reviews'}
+                </p>
+
+              </div>
+
+              {/* RATING DISTRIBUTION BARS */}
+              <div className="col-lg-8">
+
+                {ratingDistribution.map(item => (
+
+                  <div
+                    className="rating-breakdown-row"
+                    key={item.rating}
+                  >
+
+                    <span className="breakdown-label">
+                      {item.rating} ★
+                    </span>
+
+                    <div
+                      className="rating-track"
+                      role="meter"
+                      aria-label={`${item.rating} out of 5 ratings`}
+                      aria-valuemin={0}
+                      aria-valuemax={reviews.length}
+                      aria-valuenow={item.count}
+                    >
+
+                      <div
+                        className="rating-fill"
+                        style={{
+                          width: `${item.percentage}%`
+                        }}
+                      />
+
+                    </div>
+
+                    <span className="breakdown-count">
+                      {item.count}
+                    </span>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
           </div>
+
+        </section>
+
+      )}
+
+      {/* PUBLISHED CRITIC REVIEWS */}
+      <section
+        id="critic-reviews"
+        className="container py-5"
+      >
+
+        <div className="reviews-toolbar">
+
+          <div>
+
+            <h2>Critic Reviews</h2>
+
+            <p className="text-muted">
+
+              {reviews.length}{' '}
+
+              {reviews.length === 1
+                ? 'published review'
+                : 'published reviews'}
+
+            </p>
+
+          </div>
+
+          {/* SORT PUBLISHED REVIEWS */}
+          {reviews.length > 1 && (
+
+            <select
+              className="form-select review-sort"
+              aria-label="Sort critic reviews"
+              value={sortReviews}
+              onChange={event =>
+                setSortReviews(event.target.value)
+              }
+            >
+
+              <option value="latest">
+                Most Recent
+              </option>
+
+              <option value="highest">
+                Highest Rating
+              </option>
+
+              <option value="lowest">
+                Lowest Rating
+              </option>
+
+            </select>
+
+          )}
+
+        </div>
+
+        {/* EMPTY REVIEWS STATE */}
+        {reviews.length === 0 && (
+
+          <div className="empty-state">
+
+            <h3>No reviews yet</h3>
+
+            <p>
+              Published critic reviews will appear here
+              when they become available.
+            </p>
+
+          </div>
+
         )}
 
         {/* DISPLAY PUBLISHED REVIEWS */}
-        {reviews.map((review, index) => {
+        {sortedReviews.map((review, index) => {
 
           const criticName =
             review.creatorName?.trim() ||
             review.reviewerName?.trim() ||
             'Unknown critic'
 
+          // Generate up to two initials from the critic's name.
+          const criticInitials = criticName
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(name => name.charAt(0).toUpperCase())
+            .join('')
+
           return (
 
             <article
-              className="review-card mb-4"
+              className="review-card premium-review-card mb-4"
               key={review.id ?? index}
+              style={{
+                animationDelay:
+                  `${Math.min(index, 6) * 100}ms`
+              }}
             >
 
               <div className="review-header">
 
-                <div className="critic-avatar">
-                  {criticName.charAt(0).toUpperCase()}
+                {/* CRITIC PROFILE INITIALS */}
+                <div
+                  className="critic-avatar"
+                  aria-hidden="true"
+                >
+
+                  {criticInitials}
+
                 </div>
 
                 <div className="flex-grow-1">
 
-                  <h5 className="fw-bold mb-1">
+                  <h3 className="reviewer-name">
                     {criticName}
-                  </h5>
+                  </h3>
 
-                  <small className="text-muted">
+                  <span className="critic-role-label">
                     Movie Critic
-                  </small>
+                  </span>
 
                 </div>
 
-                <StarRating rating={review.rating} />
+                {/* INDIVIDUAL CRITIC SCORE */}
+                <div className="individual-critic-score">
+
+                  <StarRating rating={review.rating} />
+
+                </div>
 
               </div>
 
+              {/* REVIEW CONTENT */}
               <p className="review-description">
                 {review.description}
               </p>
 
-              <small className="text-muted">
-                {new Date(
-                  review.createdDate
-                ).toLocaleDateString()}
-              </small>
+              {/* PUBLICATION DATE */}
+              <div className="review-footer">
+
+                <small className="text-muted">
+
+                  Published{' '}
+
+                  {new Date(
+                    review.createdDate
+                  ).toLocaleDateString('en-CA', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
+
+                </small>
+
+              </div>
 
             </article>
 
           )
+
         })}
+
+        <Link
+          to="/#movies"
+          className="outline-button"
+        >
+          ← Discover More Movies
+        </Link>
 
       </section>
 
-    </>
+    </div>
+
   )
 }
 

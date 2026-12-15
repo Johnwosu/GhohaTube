@@ -3,11 +3,12 @@ export interface Movie {
   genreId: number
   audienceRatingId: number
   title: string
-  synopsis: string
   runtimeMinutes: number
   theaterReleaseDate: string
   imageUrl: string
   averageCriticScore: number | null
+  genreName?: string | null
+  synopsis?: string
 }
 
 export interface Review {

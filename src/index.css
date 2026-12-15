@@ -1,10 +1,65 @@
+/* ==============================
+   GHOHATUBE BRAND IDENTITY
+================================= */
+
+:root {
+  --ghoha-midnight: #080c18;
+  --ghoha-navy: #111d35;
+  --ghoha-surface: #131c30;
+
+  --ghoha-cyan: #20e3cf;
+  --ghoha-violet: #9b6dff;
+  --ghoha-gold: #ffd166;
+
+  --ghoha-white: #f4f7ff;
+  --ghoha-muted: #a5b4d0;
+  --ghoha-border: #293650;
+
+  --bs-body-color: var(--ghoha-white);
+  --bs-body-bg: var(--ghoha-midnight);
+  --bs-secondary-color: var(--ghoha-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f5f6f8;
-  color: #1e293b;
+  font-family: Inter, "Avenir Next", Arial, sans-serif;
+  background-color: var(--ghoha-midnight);
+  color: var(--ghoha-white);
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--ghoha-cyan);
+  color: var(--ghoha-midnight);
+}
+
+/* Accessible keyboard navigation. */
+:focus-visible {
+  outline: 2px solid var(--ghoha-cyan);
+  outline-offset: 5px;
+}
+
+/* Respect users who prefer less animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
